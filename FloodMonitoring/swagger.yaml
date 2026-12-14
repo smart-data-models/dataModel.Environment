@@ -1,52 +1,105 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    FloodMonitoring: 
-      $ref: "https://smart-data-models.github.io/dataModel.Environment/FloodMonitoring/model.yaml#/FloodMonitoring"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Environment/FloodMonitoring/swagger.yaml
 info:
-  description:  |
-    Flood Sensor Data Model intended to represent the level of flooding w.r.t water flow/level at a certain water mass(river, lake,etc.)..
   title: FloodMonitoring
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - FloodMonitoring
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/FloodMonitoring/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/FloodMonitoring/examples/example-normalized.jsonld"
+  description: Flood Sensor Data Model intended to represent the level of flooding w.r.t water flow/level at a certain water mass(river, lake,etc.)..
+  version: 0.0.1
+externalDocs:
+  description: FloodMonitoring data model
+  url: https://github.com/smart-data-models/dataModel.Environment/tree/master/FloodMonitoring
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getFloodMonitoringEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - FloodMonitoring
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/FloodMonitoring'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/FloodMonitoring/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FloodMonitoring:Pune-NoiseLevelObserved
+                    type: FloodMonitoring
+                    alertLevel: 10.0
+                    currentLevel: 0.98
+                    dangerLevel: 25.0
+                    floodLevelStatus: Normal
+                    measuredDistance: 3.22
+                    observationDateTime: '2020-09-16T13:30:00+05:30'
+                    referenceLevel: 4.2
+                    stationID: FWR013
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/FloodMonitoring/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FloodMonitoring:Pune-NoiseLevelObserved
+                    type: FloodMonitoring
+                    alertLevel:
+                      type: Property
+                      value: 11.0
+                      unitCode: MTR
+                    currentLevel:
+                      type: Property
+                      value: 1.98
+                      unitCode: MTR
+                    dangerLevel:
+                      type: Property
+                      value: 26.0
+                      unitCode: MTR
+                    floodLevelStatus:
+                      type: string
+                      value: Normal
+                    measuredDistance:
+                      type: Property
+                      value: 4.22
+                      unitCode: MTR
+                    observationDateTime:
+                      type: string
+                      format: date-time
+                      value: '2020-09-16T13:30:00+05:30'
+                    referenceLevel:
+                      type: Property
+                      value: 4.2
+                      unitCode: MTR
+                    stationID:
+                      type: string
+                      value: FWR013
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+components:
+  schemas:
+    FloodMonitoring:
+      $ref: https://smart-data-models.github.io/dataModel.Environment/FloodMonitoring/model.yaml#/FloodMonitoring

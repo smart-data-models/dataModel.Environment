@@ -1,52 +1,151 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    PhreaticObserved: 
-      $ref: "https://smart-data-models.github.io/dataModel.Environment/PhreaticObserved/model.yaml#/PhreaticObserved"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Environment/PhreaticObserved/swagger.yaml
 info:
-  description:  |
-    The Data Model is intended to measure, observe and control the level and quality of groundwater at a given time (T), by a fixed or mobile monitoring system. Depending on the device used, it is also possible to measure the quality of water such as its electrical conductivity, its salt content, its temperature, etc. In this case, the values measured are processed by the Data Model `WaterObserved` and `WaterQualityObserved`. Additional Information about Attributes: For attributes dedicated to water, a MetaData attribute can also be used. it contains the `TimeStamp` in seconds, the `qualification` and control `status` of the measurement.
   title: PhreaticObserved
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - PhreaticObserved
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/PhreaticObserved/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/PhreaticObserved/examples/example-normalized.jsonld"
+  description: 'The Data Model is intended to measure, observe and control the level and quality of groundwater at a given time (T), by a fixed or mobile monitoring system. Depending on the device used, it is also possible to measure the quality of water such as its electrical conductivity, its salt content, its temperature, etc. In this case, the values measured are processed by the Data Model `WaterObserved` and `WaterQualityObserved`. Additional Information about Attributes: For attributes dedicated to water, a MetaData attribute can also be used. it contains the `TimeStamp` in seconds, the `qualification` and control `status` of the measurement.'
+  version: 0.0.2
+externalDocs:
+  description: PhreaticObserved data model
+  url: https://github.com/smart-data-models/dataModel.Environment/tree/master/PhreaticObserved
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPhreaticObservedEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - PhreaticObserved
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/PhreaticObserved'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/PhreaticObserved/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PhreaticObserved:PhreaticObserved:MNCA-001
+                    type: PhreaticObserved
+                    areaServed: Nice Airport
+                    dateObserved: '2020-07-07T15:05:59.408Z'
+                    depth: 20.45
+                    description: Measurement corresponding to the level and quality of groundwater closed from Airport River Saint Laurent du Var.
+                    investigationDepth: 22.35
+                    isMobile: false
+                    location:
+                      type: Point
+                      coordinates:
+                      - 43.66481
+                      - 7.196545
+                    measurementType:
+                    - depth
+                    - volume
+                    name: STLRT-MNCA-NP-015
+                    pressure: 2.12
+                    refDevice:
+                    - urn:ngsi-ld:Device:T1-NP-015
+                    waterTable: 12.75
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/PhreaticObserved/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PhreaticObserved:PhreaticObserved:MNCA-001
+                    type: PhreaticObserved
+                    areaServed:
+                      type: Property
+                      value: Nice Airport
+                    dateObserved:
+                      type: Property
+                      value:
+                        type: DateTime
+                        value: '2020-07-07T15:05:59.408Z'
+                    depth:
+                      type: Property
+                      value: 20.45
+                      observedAt: 2020-03-17TT08:45:00Z
+                      qualification:
+                        type: Property
+                        value: Incorrect
+                      'status ':
+                        type: Property
+                        value: Level 1
+                    description:
+                      type: Property
+                      value: Measurement corresponding to the level and quality of groundwater closed from Airport River Saint Laurent du Var.
+                    investigationDepth:
+                      type: Property
+                      value: 22.35
+                    isMobile:
+                      type: Property
+                      value: false
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 43.66481
+                        - 7.196545
+                    measurementType:
+                      type: Property
+                      value:
+                      - depth
+                      - volume
+                    name:
+                      type: Property
+                      value: STLRT-MNCA-NP-015
+                    pressure:
+                      type: Property
+                      value: 2.12
+                      observedAt: 2020-03-17TT08:45:00Z
+                      qualification:
+                        value: Correct
+                      'status ':
+                        type: Property
+                        value: Level 3
+                    refDevice:
+                      type: Relationship
+                      Object:
+                      - urn:ngsi-ld:Device:T1-NP-015
+                    waterTable:
+                      type: Property
+                      value: 12.75
+                      observedAt: 2020-03-17TT08:45:00Z
+                      qualification:
+                        type: Property
+                        value: Correct
+                      'status ':
+                        type: Property
+                        value: Level 2
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+components:
+  schemas:
+    PhreaticObserved:
+      $ref: https://smart-data-models.github.io/dataModel.Environment/PhreaticObserved/model.yaml#/PhreaticObserved

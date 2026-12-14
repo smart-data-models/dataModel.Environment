@@ -1,52 +1,107 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    NoiseLevelObserved: 
-      $ref: "https://smart-data-models.github.io/dataModel.Environment/NoiseLevelObserved/model.yaml#/NoiseLevelObserved"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Environment/NoiseLevelObserved/swagger.yaml
 info:
-  description:  |
-    An observation of those acoustic parameters that estimate noise pressure levels at a certain place and time. 
   title: NoiseLevelObserved
-  version: "0.2.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - NoiseLevelObserved
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/NoiseLevelObserved/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/NoiseLevelObserved/examples/example-normalized.jsonld"
+  description: 'An observation of those acoustic parameters that estimate noise pressure levels at a certain place and time. '
+  version: 0.2.1
+externalDocs:
+  description: NoiseLevelObserved data model
+  url: https://github.com/smart-data-models/dataModel.Environment/tree/master/NoiseLevelObserved
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getNoiseLevelObservedEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - NoiseLevelObserved
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/NoiseLevelObserved'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/NoiseLevelObserved/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:NoiseLevelObserved:Vitoria-NoiseLevelObserved-2016-12-28T11:00:00_2016-12-28T12:00:00
+                    type: NoiseLevelObserved
+                    LAS: 91.6
+                    LAeq: 67.8
+                    LAeq_d: 65.4
+                    LAmax: 94.5
+                    dateObservedFrom: '2016-12-28T11:00:00.00Z'
+                    dateObservedTo: '2016-12-28T12:00:00.00Z'
+                    location:
+                      coordinates:
+                      - -2.698
+                      - 42.8491
+                      type: Point
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/NoiseLevelObserved/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:NoiseLevelObserved:Vitoria-NoiseLevelObserved-2016-12-28T11:00:00_2016-12-28T12:00:00
+                    type: NoiseLevelObserved
+                    LAS:
+                      type: Property
+                      value: 91.6
+                    LAeq:
+                      type: Property
+                      value: 67.8
+                    LAeq_d:
+                      type: Property
+                      value: 65.4
+                    LAmax:
+                      type: Property
+                      value: 94.5
+                    dateObservedFrom:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-12-28T11:00:00.00Z'
+                    dateObservedTo:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-12-28T12:00:00.00Z'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -2.698
+                        - 42.8491
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+components:
+  schemas:
+    NoiseLevelObserved:
+      $ref: https://smart-data-models.github.io/dataModel.Environment/NoiseLevelObserved/model.yaml#/NoiseLevelObserved
