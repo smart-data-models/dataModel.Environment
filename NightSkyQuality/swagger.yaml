@@ -1,52 +1,115 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    NightSkyQuality: 
-      $ref: "https://smart-data-models.github.io/dataModel.Environment/NightSkyQuality/model.yaml#/NightSkyQuality"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Environment/NightSkyQuality/swagger.yaml
 info:
-  description:  |
-    Data regarding the observed sky quality and the status of the measuring device.
   title: NightSkyQuality
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - NightSkyQuality
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/NightSkyQuality/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/NightSkyQuality/examples/example-normalized.jsonld"
+  description: Data regarding the observed sky quality and the status of the measuring device.
+  version: 0.0.2
+externalDocs:
+  description: NightSkyQuality data model
+  url: https://github.com/smart-data-models/dataModel.Environment/tree/master/NightSkyQuality
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getNightSkyQualityEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - NightSkyQuality
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/NightSkyQuality'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/NightSkyQuality/examples/example.jsonld'
+                  value:
+                  - id: DTI-036
+                    type: NightSkyQuality
+                    ambientTemperature: 10.17
+                    battery: 3691
+                    clouds: Despejado
+                    dateCreated: '2023-03-15T14:00:00.000Z'
+                    dateModified: '2023-03-15T14:10:00.000Z'
+                    location:
+                      type: Point
+                      coordinates:
+                      - -103.9904
+                      - 39.7564
+                    sigmaMagnitude: 0.003
+                    skyMagnitude: 19.4
+                    skyTemperature: -6.23
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Environment/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/NightSkyQuality/examples/example-normalized.jsonld'
+                  value:
+                  - id: DTI-036
+                    type: NightSkyQuality
+                    ambientTemperature:
+                      type: Property
+                      value: 10.17
+                    battery:
+                      type: Property
+                      value: 3691
+                    clouds:
+                      type: Property
+                      value: Despejado
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2023-03-15T14:00:00.000Z'
+                    dateModified:
+                      type: DateTime
+                      value:
+                        '@type': date-time
+                        '@value': '2023-03-15T14:10:00.000Z'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -103.9904
+                        - 39.7564
+                    sigmaMagnitude:
+                      type: Property
+                      value: 0.003
+                    skyMagnitude:
+                      type: Property
+                      value: 19.4
+                    skyTemperature:
+                      type: Property
+                      value: -6.23
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Environment/context.jsonld
+components:
+  schemas:
+    NightSkyQuality:
+      $ref: https://smart-data-models.github.io/dataModel.Environment/NightSkyQuality/model.yaml#/NightSkyQuality

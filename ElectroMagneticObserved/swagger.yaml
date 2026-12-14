@@ -1,52 +1,131 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ElectroMagneticObserved: 
-      $ref: "https://smart-data-models.github.io/dataModel.Environment/ElectroMagneticObserved/model.yaml#/ElectroMagneticObserved"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Environment/ElectroMagneticObserved/swagger.yaml
 info:
-  description:  |
-    The Data Model is intended to measure excessive electric and magnetic fields (EMFs), or radiation in a work or public environment according to the level of exposure to electromagnetic fields on the air. The frequency of the hertzian waves is conventionally lower than 300 GHz, propagating in space without artificial guide. They are between 9 kHz and 300 GHz.
   title: ElectroMagneticObserved
-  version: "0.1.0"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ElectroMagneticObserved
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/ElectroMagneticObserved/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/ElectroMagneticObserved/examples/example-normalized.jsonld"
+  description: The Data Model is intended to measure excessive electric and magnetic fields (EMFs), or radiation in a work or public environment according to the level of exposure to electromagnetic fields on the air. The frequency of the hertzian waves is conventionally lower than 300 GHz, propagating in space without artificial guide. They are between 9 kHz and 300 GHz.
+  version: 0.1.0
+externalDocs:
+  description: ElectroMagneticObserved data model
+  url: https://github.com/smart-data-models/dataModel.Environment/tree/master/ElectroMagneticObserved
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getElectroMagneticObservedEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ElectroMagneticObserved
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ElectroMagneticObserved'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/ElectroMagneticObserved/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ElectroMagneticObserved:ElectroMagneticObserved:MNCA-EM-018
+                    type: ElectroMagneticObserved
+                    address:
+                      addressCountry: FR
+                      addressLocality: Nice
+                      streetAddress: Terminal 2 - Parking 7
+                    alternateName: AirPort global Observation
+                    areaServed: Nice Aeroport
+                    dateObserved: '2020-03-17T08:45:00Z'
+                    description: EMF observation
+                    eMF: 950.12
+                    location:
+                      type: Point
+                      coordinates:
+                      - 43.66481
+                      - 7.196545
+                    name: MNCA-EM-018
+                    refDevice: urn:ngsi-ld:Device:NCE-T2-P7-EM03
+                    reliability: 0.993
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/ElectroMagneticObserved/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ElectroMagneticObserved:ElectroMagneticObserved:MNCA-EM-018
+                    type: ElectroMagneticObserved
+                    address:
+                      type: Property
+                      value:
+                        addressCountry: FR
+                        addressLocality: Nice
+                        streetAddress: Terminal 2 - Parking 7
+                    alternateName:
+                      type: Property
+                      value: "AirPort \x96 global Observation"
+                    areaServed:
+                      type: Property
+                      value: Nice Aeroport
+                    dateObserved:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-03-17T08:45:00Z'
+                    description:
+                      type: Property
+                      value: EMF observation
+                    eMF:
+                      type: Property
+                      value: 950.12
+                      observedAt: '2020-03-17T08:45:00Z'
+                      measurementType:
+                        type: Property
+                        value: Instant
+                      measurementInterval:
+                        type: Property
+                        value: 1
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 43.66481
+                        - 7.196545
+                    name:
+                      type: Property
+                      value: MNCA-EM-018
+                    refDevice:
+                      type: Relationship
+                      object: urn:ngsi-ld:Device:NCE-T2-P7-EM03
+                    reliability:
+                      type: Property
+                      value: 0.993
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+components:
+  schemas:
+    ElectroMagneticObserved:
+      $ref: https://smart-data-models.github.io/dataModel.Environment/ElectroMagneticObserved/model.yaml#/ElectroMagneticObserved

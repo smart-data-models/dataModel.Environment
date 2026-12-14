@@ -7,7 +7,7 @@ Version: 0.0.2
 Environmental Impact of traffic based on the vehicles traffic expectations and their emission characteristics
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Environment/TrafficEnvironmentImpactForecast/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Environment/TrafficEnvironmentImpactForecast/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Environment/blob/master/TrafficEnvironmentImpactForecast/doc/spec.md)
 

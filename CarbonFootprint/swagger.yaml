@@ -1,52 +1,111 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    CarbonFootprint: 
-      $ref: "https://smart-data-models.github.io/dataModel.Environment/CarbonFootprint/model.yaml#/CarbonFootprint"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Environment/CarbonFootprint/swagger.yaml
 info:
-  description:  |
-    Data model to represent the carbon footprint in CO2 equivalents.
   title: CarbonFootprint
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - CarbonFootprint
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/CarbonFootprint/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/CarbonFootprint/examples/example-normalized.jsonld"
+  description: Data model to represent the carbon footprint in CO2 equivalents.
+  version: 0.0.1
+externalDocs:
+  description: CarbonFootprint data model
+  url: https://github.com/smart-data-models/dataModel.Environment/tree/master/CarbonFootprint
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCarbonFootprintEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - CarbonFootprint
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/CarbonFootprint'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/CarbonFootprint/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CarbonFootprint:001
+                    type: CarbonFootprint
+                    emissionSource: Transport
+                    CO2eq: 25.5
+                    emissionDate: '2025-05-12T10:00:00Z'
+                    location:
+                      type: Point
+                      coordinates:
+                      - -3.70379
+                      - 40.41678
+                    relatedSource: urn:ngsi-ld:Source:001
+                    description: Annual emissions from a vehicle fleet.
+                    tags:
+                    - transport
+                    - CO2
+                    - annual
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Environment/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/CarbonFootprint/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CarbonFootprint:001
+                    type: CarbonFootprint
+                    emissionSource:
+                      type: Property
+                      value: Transport
+                    CO2eq:
+                      type: Property
+                      value: 25.5
+                    emissionDate:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2025-05-12T10:00:00Z'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -3.70379
+                        - 40.41678
+                    relatedSource:
+                      type: Relationship
+                      object: urn:ngsi-ld:Source:001
+                    description:
+                      type: Property
+                      value: Annual emissions from a vehicle fleet.
+                    tags:
+                      type: Property
+                      value:
+                      - transport
+                      - CO2
+                      - annual
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Environment/context.jsonld
+components:
+  schemas:
+    CarbonFootprint:
+      $ref: https://smart-data-models.github.io/dataModel.Environment/CarbonFootprint/model.yaml#/CarbonFootprint

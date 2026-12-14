@@ -1,52 +1,167 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TrafficEnvironmentImpact: 
-      $ref: "https://smart-data-models.github.io/dataModel.Environment/TrafficEnvironmentImpact/model.yaml#/TrafficEnvironmentImpact"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Environment/TrafficEnvironmentImpact/swagger.yaml
 info:
-  description:  |
-    Environmental Impact of traffic based on the vehicles traffic and their emission characteristics
   title: TrafficEnvironmentImpact
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TrafficEnvironmentImpact
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/TrafficEnvironmentImpact/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/TrafficEnvironmentImpact/examples/example-normalized.jsonld"
+  description: Environmental Impact of traffic based on the vehicles traffic and their emission characteristics
+  version: 0.0.2
+externalDocs:
+  description: TrafficEnvironmentImpact data model
+  url: https://github.com/smart-data-models/dataModel.Environment/tree/master/TrafficEnvironmentImpact
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTrafficEnvironmentImpactEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TrafficEnvironmentImpact
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TrafficEnvironmentImpact'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/TrafficEnvironmentImpact/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TrafficEnvironmentImpact:id:BGGK:76812356
+                    type: TrafficEnvironmentImpact
+                    dateCreated: '2022-08-17T05:21:50Z'
+                    dateModified: '2022-08-30T08:09:40Z'
+                    dateObservedFrom: '2022-08-30T08:09:40Z'
+                    dateObservedTo: '2022-08-30T08:19:40Z'
+                    source: ''
+                    name: Environmental impact
+                    alternateName: ''
+                    description: ''
+                    dataProvider: City sensors
+                    owner:
+                    - urn:ngsi-ld:TrafficEnvironmentImpact:items:FAVE:94166126
+                    - urn:ngsi-ld:TrafficEnvironmentImpact:items:EWHQ:53940846
+                    seeAlso:
+                    - urn:ngsi-ld:TrafficEnvironmentImpact:items:JSNF:11004684
+                    - urn:ngsi-ld:TrafficEnvironmentImpact:items:HURK:65683455
+                    location:
+                      type: Point
+                      coordinates:
+                      - 43.7034
+                      - 7.2663
+                    address:
+                      streetAddress: Rue Frédéric Mistral
+                      addressLocality: Valbonne
+                      addressRegion: Sophia Antipolis
+                      addressCountry: France
+                      postalCode: '06550'
+                      postOfficeBoxNumber: ''
+                    areaServed: ''
+                    co2: 582.3
+                    traffic:
+                    - vehicleClass: A
+                      refTrafficFlowObserved: urn:ngsi-ld:TrafficObserved:items:FAVE:94166126
+                    - vehicleClass: B
+                      refTrafficFlowObserved: urn:ngsi-ld:TrafficObserved:items:BAAE:94166236
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/TrafficEnvironmentImpact/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TrafficEnvironmentImpact:id:BGGK:76812356
+                    type: TrafficEnvironmentImpact
+                    dateCreated:
+                      type: Property
+                      value: '2022-08-17T05:21:50Z'
+                    dateModified:
+                      type: Property
+                      value: '2022-08-30T08:09:40Z'
+                    dateObservedFrom:
+                      type: Property
+                      value: '2022-08-30T08:09:40Z'
+                    dateObservedTo:
+                      type: Property
+                      value: '2022-08-30T08:19:40Z'
+                    source:
+                      type: Property
+                      value: ''
+                    name:
+                      type: Property
+                      value: Environmental impact
+                    alternateName:
+                      type: Property
+                      value: ''
+                    description:
+                      type: Property
+                      value: ''
+                    dataProvider:
+                      type: Property
+                      value: City sensors
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:TrafficEnvironmentImpact:items:FAVE:94166126
+                      - urn:ngsi-ld:TrafficEnvironmentImpact:items:EWHQ:53940846
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:TrafficEnvironmentImpact:items:JSNF:11004684
+                      - urn:ngsi-ld:TrafficEnvironmentImpact:items:HURK:65683455
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 43.7034
+                        - 7.2663
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Rue Frédéric Mistral
+                        addressLocality: Valbonne
+                        addressRegion: Sophia Antipolis
+                        addressCountry: France
+                        postalCode: '06550'
+                        postOfficeBoxNumber: ''
+                    areaServed:
+                      type: Property
+                      value: ''
+                    co2:
+                      type: Property
+                      value: 582.3
+                    traffic:
+                      type: Property
+                      value:
+                      - vehicleClass: A
+                        refTrafficFlowObserved: urn:ngsi-ld:TrafficObserved:items:FAVE:94166126
+                      - vehicleClass: B
+                        refTrafficFlowObserved: urn:ngsi-ld:TrafficObserved:items:BAAE:94166236
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+components:
+  schemas:
+    TrafficEnvironmentImpact:
+      $ref: https://smart-data-models.github.io/dataModel.Environment/TrafficEnvironmentImpact/model.yaml#/TrafficEnvironmentImpact

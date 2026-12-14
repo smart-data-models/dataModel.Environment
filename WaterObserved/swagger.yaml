@@ -1,52 +1,131 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    WaterObserved: 
-      $ref: "https://smart-data-models.github.io/dataModel.Environment/WaterObserved/model.yaml#/WaterObserved"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Environment/WaterObserved/swagger.yaml
 info:
-  description:  |
-     Water observation data model is intended to represent the parameters of flow, level and volume of water observed, as well as the swell information, over a fixed or variable area. This observation also includes the masses of floating objects on this area. The data collected is provided by Sensors, Cameras,Water stations positioned at specific or sensitive locations for rivers, streams, torrent, lakes, seas, etc.
   title: WaterObserved
-  version: "0.0.4"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - WaterObserved
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/WaterObserved/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/WaterObserved/examples/example-normalized.jsonld"
+  description: ' Water observation data model is intended to represent the parameters of flow, level and volume of water observed, as well as the swell information, over a fixed or variable area. This observation also includes the masses of floating objects on this area. The data collected is provided by Sensors, Cameras,Water stations positioned at specific or sensitive locations for rivers, streams, torrent, lakes, seas, etc.'
+  version: 0.0.4
+externalDocs:
+  description: WaterObserved data model
+  url: https://github.com/smart-data-models/dataModel.Environment/tree/master/WaterObserved
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getWaterObservedEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - WaterObserved
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/WaterObserved'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/WaterObserved/examples/example.jsonld'
+                  value:
+                  - id: uri:ngsi:WaterObserved:MNCA-001
+                    type: WaterObserved
+                    alternateName: Var River Alert for safety procedure for Airport
+                    areaServed: Nice Airport
+                    dateObserved: '2020-03-17T08:45:00.209Z'
+                    description: Observation of Evolution of the water levels
+                    flow: 12
+                    height: 3.52
+                    location:
+                      type: Point
+                      coordinates:
+                      - 43.66481
+                      - 7.196545
+                    measuredArea: 250
+                    name: STLRT-MNCA-AP-WO-012
+                    objectArea: 35
+                    objectHeightAverage: 1.75
+                    objectHeightMax: 2.25
+                    objectVolume: 17.5
+                    refDevice: uri:ngsi:Device:T2-NP-018
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/WaterObserved/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi:WaterObserved:MNCA-001
+                    type: WaterObserved
+                    alternateName:
+                      type: Property
+                      value: Var River Alert for safety procedure for Airport
+                    areaServed:
+                      type: Property
+                      value: Nice Airport
+                    dateObserved:
+                      type: Relationship
+                      object: '2020-03-17T08:45:00.209Z'
+                    description:
+                      type: Property
+                      value: Observation of Evolution of the water levels
+                    flow:
+                      type: Property
+                      value: 12
+                    height:
+                      type: Property
+                      value: 3.52
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 43.66481
+                        - 7.196545
+                    measuredArea:
+                      type: Property
+                      value: 250
+                    name:
+                      type: Property
+                      value: STLRT-MNCA-AP-WO-012
+                    objectArea:
+                      type: Property
+                      value: 35
+                    objectHeightAverage:
+                      type: Property
+                      value: 1.75
+                    objectHeightMax:
+                      type: Property
+                      value: 2.25
+                    objectVolume:
+                      type: Property
+                      value: 17.5
+                    refDevice:
+                      type: Relationship
+                      object: uri:ngsi:Device:T2-NP-018
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+components:
+  schemas:
+    WaterObserved:
+      $ref: https://smart-data-models.github.io/dataModel.Environment/WaterObserved/model.yaml#/WaterObserved

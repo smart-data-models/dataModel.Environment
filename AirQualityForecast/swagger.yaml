@@ -1,52 +1,170 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AirQualityForecast: 
-      $ref: "https://smart-data-models.github.io/dataModel.Environment/AirQualityForecast/model.yaml#/AirQualityForecast"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Environment/AirQualityForecast/swagger.yaml
 info:
-  description:  |
-    A forecast of air quality conditions valid during a period
   title: AirQualityForecast
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AirQualityForecast
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/AirQualityForecast/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/AirQualityForecast/examples/example-normalized.jsonld"
+  description: A forecast of air quality conditions valid during a period
+  version: 0.0.2
+externalDocs:
+  description: AirQualityForecast data model
+  url: https://github.com/smart-data-models/dataModel.Environment/tree/master/AirQualityForecast
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAirQualityForecastEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AirQualityForecast
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AirQualityForecast'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/AirQualityForecast/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AirQualityForecast:France-AirQualityForecast-12345_2022-07-01T18:00:00_2022-07-01T00:00:00
+                    type: AirQualityForecast
+                    address:
+                      addressCountry: France
+                      addressLocality: Nice
+                      postalCode: '06200'
+                      type: PostalAddress
+                    airQualityIndex: 3
+                    airQualityLevel: moderate
+                    co2: 45
+                    dataProvider: IMREDD_UCA_Nice
+                    location:
+                      coordinates:
+                      - 7.2032497427380235
+                      - 43.68056738083439
+                      type: Point
+                    no2: 69
+                    nox: 139
+                    o3: 100
+                    pm10: 19
+                    pm25: 21
+                    precipitation: 0
+                    relativeHumidity: 0.54
+                    so2: 11
+                    temperature: 12.2
+                    validFrom: '2022-07-01T17:00:00.00Z'
+                    validTo: '2022-07-01T18:00:00.00Z'
+                    validity: 2022-07-01T17:00:00+01:00/2022-07-01T18:00:00+01:00
+                    windSpeed: 0.64
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/AirQualityForecast/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AirQualityForecast:France-AirQualityForecast-12345_2022-07-01T18:00:00_2022-07-01T00:00:00
+                    type: AirQualityForecast
+                    address:
+                      type: Property
+                      value:
+                        addressCountry: France
+                        postalCode: '06200'
+                        addressLocality: Nice
+                        type: PostalAddress
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 7.2032497427380235
+                        - 43.68056738083439
+                    dataProvider:
+                      type: Property
+                      value: IMREDD_UCA_Nice
+                    validFrom:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-07-01T17:00:00.00Z'
+                    validTo:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-07-01T18:00:00.00Z'
+                    validity:
+                      type: Property
+                      value: 2022-07-01T17:00:00+01:00/2022-07-01T18:00:00+01:00
+                    airQualityIndex:
+                      type: Property
+                      value: 3
+                    airQualityLevel:
+                      type: Property
+                      value: moderate
+                    co2:
+                      type: Property
+                      value: 45
+                      unitCode: GQ
+                    no2:
+                      type: Property
+                      value: 69
+                      unitCode: GQ
+                    o3:
+                      type: Property
+                      value: 100
+                      unitCode: GQ
+                    nox:
+                      type: Property
+                      value: 139
+                      unitCode: GQ
+                    so2:
+                      type: Property
+                      value: 11
+                      unitCode: GQ
+                    pm10:
+                      type: Property
+                      value: 19
+                      unitCode: GQ
+                    pm25:
+                      type: Property
+                      value: 21
+                      unitCode: GQ
+                    temperature:
+                      type: Property
+                      value: 12.2
+                    relativeHumidity:
+                      type: Property
+                      value: 0.54
+                    windSpeed:
+                      type: Property
+                      value: 0.64
+                    precipitation:
+                      type: Property
+                      value: 0
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+components:
+  schemas:
+    AirQualityForecast:
+      $ref: https://smart-data-models.github.io/dataModel.Environment/AirQualityForecast/model.yaml#/AirQualityForecast

@@ -7,7 +7,7 @@ Version: 0.0.1
 The Data Model is intended to measure the water slides on a predefined area by a set of 4 Location represented by a Geo property format.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Environment/RainFallRadarObserved/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Environment/RainFallRadarObserved/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Environment/blob/master/RainFallRadarObserved/doc/spec.md)
 

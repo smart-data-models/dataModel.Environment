@@ -1,52 +1,141 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    MosquitoDensity: 
-      $ref: "https://smart-data-models.github.io/dataModel.Environment/MosquitoDensity/model.yaml#/MosquitoDensity"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Environment/MosquitoDensity/swagger.yaml
 info:
-  description:  |
-    A Data Model for density of mosquitoes in cities.
   title: MosquitoDensity
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - MosquitoDensity
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/MosquitoDensity/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Environment/MosquitoDensity/examples/example-normalized.jsonld"
+  description: A Data Model for density of mosquitoes in cities.
+  version: 0.0.3
+externalDocs:
+  description: MosquitoDensity data model
+  url: https://github.com/smart-data-models/dataModel.Environment/tree/master/MosquitoDensity
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getMosquitoDensityEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - MosquitoDensity
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/MosquitoDensity'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/MosquitoDensity/examples/example.jsonld'
+                  value:
+                  - id: https://smart-data-models.github.io/IUDX/MosquitoDensity/schema.json
+                    type: MosquitoDensity
+                    deviceId: VDFWitw@B
+                    deviceSimNumber: '861123052561188'
+                    location:
+                      type: Point
+                      coordinates:
+                      - 76.9578654
+                      - 8.487284
+                    speciesName: Culex quinquefasciatus
+                    speciesTotal: 3
+                    femaleTotal: 2
+                    maleTotal: 1
+                    observationDateTime: '2022-09-18T23:59:59+05:30'
+                    airTemperature:
+                      instValue: 24.88
+                    precipitation: 0
+                    deviceInfo:
+                      rfID: '5634684'
+                      deviceBatteryStatus: Connected
+                      deviceName: SL1
+                      measurand: '6'
+                      deviceModel:
+                        brandName: abc
+                        manufacturerName: xyz
+                        modelName: SL1
+                        modelURL: www.abcstreetlight.com
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Environment/MosquitoDensity/examples/example-normalized.jsonld'
+                  value:
+                  - id: https://smart-data-models.github.io/IUDX/MosquitoDensity/schema.json
+                    type: MosquitoDensity
+                    deviceId:
+                      type: Property
+                      value: VDFWitw@B
+                    deviceSimNumber:
+                      type: Property
+                      value: '861123052561188'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 76.9578654
+                        - 8.487284
+                    speciesName:
+                      type: Property
+                      value: Culex quinquefasciatus
+                    speciesTotal:
+                      type: Property
+                      value: 3
+                    femaleTotal:
+                      type: Property
+                      value: 2
+                    maleTotal:
+                      type: Property
+                      value: 1
+                    observationDateTime:
+                      type: Property
+                      value:
+                        '@type': Date-Time
+                        '@value': '2022-09-18T23:59:59+05:30'
+                    airTemperature:
+                      type: Property
+                      value:
+                        instValue: 24.88
+                    precipitation:
+                      type: Property
+                      value: 0
+                    deviceInfo:
+                      type: Property
+                      value:
+                        rfID: '5634684'
+                        deviceBatteryStatus: Connected
+                        deviceName: SL1
+                        measurand: '6'
+                        deviceModel:
+                          brandName: abc
+                          manufacturerName: xyz
+                          modelName: SL1
+                          modelURL: www.abcstreetlight.com
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/context.jsonld
+components:
+  schemas:
+    MosquitoDensity:
+      $ref: https://smart-data-models.github.io/dataModel.Environment/MosquitoDensity/model.yaml#/MosquitoDensity
