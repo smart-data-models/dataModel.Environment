@@ -1,6 +1,6 @@
 [![Smart Data Models](https://smartdatamodels.org/wp-content/uploads/2022/01/SmartDataModels_logo.png "Logo")](https://smartdatamodels.org)
-# AeroAllergenObserved
-Version: 0.0.1
+# AeroAllergenObserved
+Version: 0.0.2
 
 ## Description 
 
@@ -34,8 +34,6 @@ Link to the [example](https://smart-data-models.github.io/dataModel.Environment/
 
 Link to the [example](https://smart-data-models.github.io/dataModel.Environment/AeroAllergenObserved/examples/example-normalized.jsonld) (normalized) for NGSI-LD
 
-Link to the [example](https://smart-data-models.github.io/dataModel.Environment/AeroAllergenObserved/examples/example-geojsonfeature.json) (geojson feature) for NGSI-LD
-
 Link to the [example](https://github.com/smart-data-models/dataModel.Environment/blob/master/AeroAllergenObserved/examples/example.json.csv) (keyvalues) for NGSI v2 in CSV format
 
 Link to the [example](https://github.com/smart-data-models/dataModel.Environment/blob/master/AeroAllergenObserved/examples/example.jsonld.csv) (keyvalues) for NGSI-LD in CSV format
@@ -60,3 +58,9 @@ Link to the [PostgreSQL schema](https://github.com/smart-data-models/dataModel.E
  If you wish to develop your own data model you can start from [contribution manual](https://bit.ly/contribution_manual). Several services have been developed to help with: 
  - [Test data model repository](https://smartdatamodels.org/index.php/data-models-contribution-api/) including the schema and example payloads, etc
  - [Generate PostgreSQL schema](https://smartdatamodels.org/index.php/sql-service/) to help create a table, create type, etc
+
+### Stay up to date
+
+Get the latest updates on the data models on [smartdatamodels.org](https://smartdatamodels.org).
+
+Subscribe to the [newsletter](https://smartdatamodels.org/index.php/subscriptions-page/) to receive the updates by email.
