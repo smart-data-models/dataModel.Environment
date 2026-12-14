@@ -7,7 +7,7 @@ Version: 0.0.1
 Data model to represent the carbon footprint in CO2 equivalents.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Environment/CarbonFootprint/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Environment/CarbonFootprint/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Environment/blob/master/CarbonFootprint/doc/spec.md)
 

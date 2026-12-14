@@ -7,7 +7,7 @@ Version: 0.0.3
 Noise Pollution forecast stores the expectation about noise pollution based on some input elements and the noise elements present.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Environment/NoisePollutionForecast/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Environment/NoisePollutionForecast/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Environment/blob/master/NoisePollutionForecast/doc/spec.md)
 

@@ -7,6 +7,8 @@ Version: 0.0.2
 Data regarding the observed sky quality and the status of the measuring device.
 ### Specification
 
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Environment/NightSkyQuality/swagger.yaml)
+
 Link to the [specification](https://github.com/smart-data-models/dataModel.Environment/blob/master/NightSkyQuality/doc/spec.md)
 
 Enlace a la [Especificación en español](https://github.com/smart-data-models/dataModel.Environment/blob/master/NightSkyQuality/doc/spec_ES.md)
